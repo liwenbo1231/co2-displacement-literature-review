@@ -1,0 +1,30 @@
+metadata:
+  title: "CO2驱替文献综述"
+  authors:
+    - github: liwenbo1231
+      name: 作者名
+      initials: WL
+  abstract: "本文献综述总结了CO2驱替技术的发展现状、应用前景和存在的问题。"
+  keywords:
+    - CO2驱替
+    - EOR技术
+    - 地质储存
+    - 采收率
+
+output:
+  directory: output
+  format:
+    - pdf
+    - html
+
+references:
+  bibliography: references/bibliography.bib
+  csl: apa
+
+github:
+  repository: liwenbo1231/co2-displacement-literature-review
+  branch: main
+
+ci:
+  - type: github-actions
+    name: manubot
