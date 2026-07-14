@@ -1,0 +1,44 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf-8]{inputenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{natbib}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{setspace}
+\onehalfspacing
+
+% 标题信息
+\title{CO2驱替文献综述}
+\author{作者名}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+本文献综述系统地总结了CO2驱替技术的发展现状、基本原理、技术工艺、存在的主要问题以及未来研究方向。
+\end{abstract}
+
+\section*{关键词}
+CO2驱替、增强采油、地质储存、采收率
+
+\newpage
+\tableofcontents
+\newpage
+
+% 导入各章节
+\input{sections/01-introduction.tex}
+\input{sections/02-literature-review.tex}
+\input{sections/03-technology.tex}
+\input{sections/04-conclusion.tex}
+
+% 参考文献
+\newpage
+\bibliographystyle{plainnat}
+\bibliography{../references/bibliography}
+
+\end{document}
