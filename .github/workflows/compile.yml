@@ -1,0 +1,36 @@
+name: Compile LaTeX
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'paper/**'
+      - 'references/**'
+
+jobs:
+  compile:
+    runs-on: ubuntu-latest
+    
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v3
+    
+    - name: Install LaTeX
+      run: |
+        sudo apt-get update
+        sudo apt-get install -y texlive-full
+    
+    - name: Compile LaTeX
+      working-directory: paper
+      run: |
+        pdflatex -interaction=nonstopmode main.tex
+        bibtex main
+        pdflatex -interaction=nonstopmode main.tex
+        pdflatex -interaction=nonstopmode main.tex
+    
+    - name: Upload PDF
+      uses: actions/upload-artifact@v3
+      with:
+        name: compiled-pdf
+        path: paper/main.pdf
